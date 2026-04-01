@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭点菜系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🍽️ 家庭点菜系统</h1>
+            <p class="subtitle">川菜 · 江西菜 · 贵州菜</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="menu">点菜</button>
+            <button class="tab-btn" data-tab="cart">已选菜品</button>
+            <button class="tab-btn" data-tab="orders">订单记录</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- 点菜页面 -->
+            <section id="menu-section" class="section active">
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="all">全部</button>
+                    <button class="filter-btn" data-category="sichuan">川菜</button>
+                    <button class="filter-btn" data-category="jiangxi">江西菜</button>
+                    <button class="filter-btn" data-category="guizhou">贵州菜</button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索菜品名称...">
+                </div>
+
+                <div class="menu-grid" id="menu-grid">
+                    <!-- 菜品卡片将通过JS动态生成 -->
+                </div>
+            </section>
+
+            <!-- 已选菜品页面 -->
+            <section id="cart-section" class="section">
+                <div class="cart-container">
+                    <h2>已选菜品</h2>
+                    <div class="cart-items" id="cart-items">
+                        <!-- 购物车项目将通过JS动态生成 -->
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-info">
+                            <span>已选菜品：<strong id="cart-count">0</strong> 道</span>
+                        </div>
+                        <button class="submit-btn" id="submit-btn">提交订单</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 订单记录页面 -->
+            <section id="orders-section" class="section">
+                <div class="orders-container">
+                    <h2>订单记录</h2>
+                    <div class="orders-list" id="orders-list">
+                        <!-- 订单列表将通过JS动态生成 -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 提交订单弹窗 -->
+    <div class="modal" id="submit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>请填写就餐信息</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="diner-name">用餐人姓名</label>
+                    <input type="text" id="diner-name" placeholder="请输入姓名">
+                </div>
+                <div class="form-group">
+                    <label for="meal-type">餐次</label>
+                    <select id="meal-type">
+                        <option value="lunch">午餐</option>
+                        <option value="dinner">晚餐</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="remark">备注（可选）</label>
+                    <textarea id="remark" rows="3" placeholder="有什么特殊要求..."></textarea>
+                </div>
+                <div class="selected-items-preview" id="selected-items-preview">
+                    <h4>已选菜品：</h4>
+                    <ul id="preview-items"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" id="cancel-btn">取消</button>
+                <button class="confirm-btn" id="confirm-submit">确认提交</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="menu-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
